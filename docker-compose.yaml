@@ -24,10 +24,10 @@ services:
       - "8000:8000"
     environment:
       APP_ENV: development
-      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/dees
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/dees
       SECRET_KEY: KxHhAShdbAHJSkALSldkajsA123doqjl
       ALGORITHM: HS256
-      ACCESS_TOKEN_EXPIRE_MINUTES: 15
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
     depends_on:
       db:
         condition: service_healthy
