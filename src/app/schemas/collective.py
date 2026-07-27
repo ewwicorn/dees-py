@@ -8,3 +8,10 @@ class CollectiveOut(BaseModel):
 
 class CollectiveCreateRequest(BaseModel):
     name: str
+
+class CollectiveAddMemberRequest(BaseModel):
+    user_id: UUID
+
+class CollectiveMemberOut(BaseModel):
+    collective_id: UUID
+    user_id: UUID
