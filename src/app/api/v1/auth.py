@@ -5,15 +5,15 @@ from sqlalchemy import select
 
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.auth import RegisterRequest, LoginRequest, TokenResponse, UserOut 
+from app.schemas.user import AddUserRequest, UserOut
+from app.schemas.auth import LoginRequest, TokenResponse
 from app.core.security import hash_password, verify_password, create_access_token
-#for test route
 from app.core.dependencies import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
-async def register(data: RegisterRequest, db: AsyncSession = Depends(get_db)):
+async def register(data: AddUserRequest, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(User).where(User.login == data.login))
     existing = result.scalar_one_or_none()
     if existing:
@@ -48,7 +48,6 @@ async def login(data: LoginRequest, db: AsyncSession = Depends(get_db)):
     token = create_access_token({"sub": str(user.id), "role": user.role.value})
     return {"access_token": token, "token_type": "bearer"}
 
-#test route
 @router.get("/me", response_model=UserOut)
 async def get_me(current_user: User = Depends(get_current_user)):
     return current_user

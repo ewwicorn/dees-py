@@ -114,3 +114,20 @@ async def add_member_to_collective(
     await db.refresh(result)
     return result
     
+@router.get("/{id}/members", response_model=list[CollectiveMemberOut], status_code=status.HTTP_200_OK)
+async def get_collective(
+    id: UUID,
+    db: AsyncSession = Depends(get_db), 
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role == UserRole.admin:
+        result = await db.execute(select(CollectiveMember).where(CollectiveMember.collective_id == id))
+        return result.scalars().all()
+    result = await db.execute(
+        select(CollectiveMember)
+        .where(
+            CollectiveMember.collective_id == id, 
+            CollectiveMember.user_id == current_user.id
+        )
+    )
+    return result.scalars().all()
