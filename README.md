@@ -8,9 +8,7 @@ Backend for a messaging platform built for an educational institution — Python
 1. Install [Docker](https://www.docker.com/) and Docker Compose
 2. Run:
 ```
-
 docker compose up --build
-
 ```
 3. API available at `http://localhost:8000`, with hot-reload enabled for development
 4. PostgreSQL is provisioned automatically via the `db` service
